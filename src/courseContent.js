@@ -8,8 +8,8 @@ const tenImages = () => Array.from({ length: 10 }, (_, i) => ({ group: i + 1, ti
 export const courseContent = {
   unity: {
     title: 'Unity 3D 虛擬實境應用', subtitle: 'Unity 3D Virtual Reality Applications', color: '#3279c4',
-    intro: '點選 2026 年份後，展示作業二至八及期末專案。作業二為 2D 遊戲 Top Selected，作業三為占卜輪盤 Top Selected，各收錄六份 YouTube 精選作品。',
-    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected（六份精選作品）' : i === 1 ? '作業三 · HW3｜占卜輪盤 · Top Selected（六份精選作品）' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : '', videos: threeVideos() })),
+    intro: '點選 2026 年份後，展示作業二至八及期末專案。作業二為 2D 遊戲、作業三為占卜輪盤、作業四為導演飛行器物件及 UI，均設有 Top Selected 影片卡片。',
+    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected' : i === 1 ? '作業三 · HW3｜占卜輪盤 · Top Selected' : i === 2 ? '作業四 · HW4｜導演飛行器物件及 UI · Top Selected' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : i === 2 ? 'Top Selected｜六份飛行器物件、導演鏡頭及 UI 設計展示作品。' : '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   visualization: {
@@ -29,7 +29,7 @@ export const courseContent = {
 }
 
 
-// Unity 2026 · HW2 2D Game · Top Selected（六份精選作品）
+// Unity 2026 · HW2 2D Game · Top Selected
 // 姓名中間字及學號中間三碼以 O 遮蔽；影片排列依使用者指定 work01–work06。
 // 外部 YouTube 網址仍可透露身分資訊；本站僅對顯示欄位去識別化。
 export const unityHW2Videos = [
@@ -42,7 +42,7 @@ export const unityHW2Videos = [
 ]
 
 
-// Unity 2026 · HW3 占卜輪盤 · Top Selected（六份精選作品）
+// Unity 2026 · HW3 占卜輪盤 · Top Selected
 // 依使用者提供的截圖順序與六筆 YouTube 連結一一對應。
 // 姓名中間字、學號中間三碼以大寫 O 遮蔽；原始 YouTube URL 不變。
 export const unityHW3Videos = [
@@ -54,6 +54,18 @@ export const unityHW3Videos = [
   { id: 6, title: 'Top Selected 06 · 占卜輪盤', studentName: '王O靜', studentId: '414OOO363', youtube: 'https://www.youtube.com/shorts/kdimfuwfop0' }
 ]
 
+
+// Unity 2026 · HW4 導演飛行器物件及 UI · Top Selected
+// 作品編號依使用者提供的截圖順序與六個 YouTube 網址對應。
+// 學號姓名僅在本站顯示欄位遮蔽；影片頁的公開資訊不受此遮蔽影響。
+export const unityHW4Videos = [
+  { id: 1, title: 'Top Selected 01 · 導演飛行器物件及 UI', studentName: '李O蓁', studentId: '414OOO589', youtube: 'https://www.youtube.com/watch?v=1X0IWibiyEw' },
+  { id: 2, title: 'Top Selected 02 · 導演飛行器物件及 UI', studentName: '黃O芯', studentId: '414OOO210', youtube: 'https://www.youtube.com/watch?v=ZMXp6Ff31Gg' },
+  { id: 3, title: 'Top Selected 03 · 導演飛行器物件及 UI', studentName: '董O彤', studentId: '414OOO351', youtube: 'https://www.youtube.com/watch?v=TygZAOsDD7A' },
+  { id: 4, title: 'Top Selected 04 · 導演飛行器物件及 UI', studentName: '劉O齊', studentId: '414OOO430', youtube: 'https://www.youtube.com/watch?v=e6WTyaSD-vs' },
+  { id: 5, title: 'Top Selected 05 · 導演飛行器物件及 UI', studentName: '尚O妃', studentId: 'F15OOO011', youtube: 'https://www.youtube.com/watch?v=P1qIo1lqpV4' },
+  { id: 6, title: 'Top Selected 06 · 導演飛行器物件及 UI', studentName: '萬O語', studentId: 'F15OOO011', youtube: 'https://www.youtube.com/watch?v=NsC1WdRk28E' }
+]
 
 // 115-1 資料分析與視覺化應用 · 2026 作業三（新聞視覺化）七組作品。
 // 標題、組員與介紹依學生繳交的書面報告整理；URL 為學生提供的 GitHub Pages。
