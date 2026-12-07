@@ -14,8 +14,8 @@ export const courseContent = {
   },
   visualization: {
     title: '資料分析與視覺化', subtitle: 'Data Analysis and Visualization', color: '#159b79',
-    intro: '點選 2026 年份展開作業一至三：HW1 收錄三份優秀視覺化作品卡片，HW3 展示七組新聞視覺化互動網站；期末專案保留 10 組影片欄位。',
-    assignments: Array.from({ length: 3 }, (_, i) => ({ title: i === 2 ? '作業三 · HW3｜新聞資料視覺化（七組互動作品）' : `作業 ${i + 1} · HW${i + 1}`, description: '', videos: threeVideos() })),
+    intro: '點選 2026 年份展開作業一至三：HW1 與 HW2 各收錄三份優秀視覺化作品卡片，HW3 展示七組新聞視覺化互動網站；期末專案保留 10 組影片欄位。',
+    assignments: Array.from({ length: 3 }, (_, i) => ({ title: i === 2 ? '作業三 · HW3｜新聞資料視覺化（七組互動作品）' : i === 1 ? '作業二 · HW2｜互動視覺化（三份優秀作品）' : `作業 ${i + 1} · HW${i + 1}`, description: '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   hci: {
@@ -131,5 +131,41 @@ export const visHW1Featured = [
     url: 'https://victorien1963.github.io/1151VIS-HW1-415085047-YEN-TING-YA/',
     github: 'https://github.com/victorien1963/1151VIS-HW1-415085047-YEN-TING-YA',
     youtube: ''
+  }
+]
+
+
+// 2026 年度 HW2 優秀作業，依學生原始 PDF 說明與 PDF 超連結整理。
+// 三位作者皆有線上展示、GitHub 專案與 YouTube 影片。
+export const visHW2Featured = [
+  {
+    id: 1, symbol: '◉', category: 'HIGHER EDUCATION', color: '#3279c4',
+    title: '臺灣大專校院新生註冊率互動視覺化分析',
+    subtitle: '跨年度散佈圖與趨勢圖雙向聯動',
+    members: '張凱富（415085011）',
+    description: '以教育部校務資訊公開平臺 106–114 學年度資料為基礎，透過招生名額與註冊率散佈圖、九年趨勢折線及 KPI 互動篩選，觀察公私立大專校院差異。支援縮放、平移、搜尋及跨圖選取。',
+    url: 'https://powerkaifu.github.io/1151VIS-HW2-415085011-CHANG-KAI-FU/',
+    github: 'https://github.com/powerkaifu/1151VIS-HW2-415085011-CHANG-KAI-FU',
+    youtube: 'https://youtu.be/Wb4iHk4teng'
+  },
+  {
+    id: 2, symbol: '♫', category: 'MUSIC SEPARATION', color: '#159b79',
+    title: 'SiSEC 2018 音樂分離評測結果的互動探索',
+    subtitle: '多視圖協同、MDS、優勢圖與曲目熱圖',
+    members: '陳立穎（415085023）',
+    description: '整理 SiSEC 2018 MUS 的 31 個分離系統與 50 首測試曲評測結果，提供 SDR／SIR／SAR／ISR 指標切換、MDS 方法地圖、Hasse diagram、勝率矩陣、曲目熱圖與逐秒時間線的連動分析。',
+    url: 'https://liying-c.github.io/1151VIS-HW2-415085023-LiYingCHEN/',
+    github: 'https://github.com/liying-c/1151VIS-HW2-415085023-LiYingCHEN',
+    youtube: 'https://www.youtube.com/watch?v=jRY7O2JwRWo'
+  },
+  {
+    id: 3, symbol: '↗', category: 'FORMULA 1', color: '#925bc8',
+    title: 'F1 正賽動態視覺化：進站前後的車手差距變化',
+    subtitle: '2024 Monza · 整場差距圖、3D 回放及車速曲線',
+    members: '嚴庭亞（415085047）',
+    description: '以 2024 年義大利站完賽前三名 Leclerc、Piastri 與 Norris 為比較對象，結合 D3.js 差距與車速圖、進站事件標記和 Three.js 3D 賽道回放。點擊或框選圈段可查看車手進站前後的動態。',
+    url: 'https://victorien1963.github.io/1151VIS-HW2-415085047-YEN-TING-YA/',
+    github: 'https://github.com/victorien1963/1151VIS-HW2-415085047-YEN-TING-YA',
+    youtube: 'https://youtu.be/sObMDqkssig'
   }
 ]

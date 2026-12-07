@@ -1,18 +1,16 @@
-# 2026 資料分析與視覺化 HW1 優秀作業卡片增量更新
+# CGV Lab 2026 VIS HW2 三份優秀作業更新
 
-本套件以既有 `CGVLab-FJU` 的 `src/courseContent.js`、`src/components/CourseDetail.vue`、`src/course-showcase.css` 為基礎；**保留 HW3 七組作品與原有 YouTube 連結**。
+本更新檔以 **HW1 三張優秀作業卡片 + HW3 七張卡片**的既有版本為底稿，僅替換 `src/` 下三個檔案：
 
-更新內容：在 Teaching → 資料分析與視覺化 → 2026 → 作業一（HW1）放入三張作品卡片，並提供作品詳情（新分頁）、互動網站、GitHub；YouTube 僅於附件提供正式連結時顯示。
+- `src/courseContent.js`：新增 `visHW2Featured` 三組作品資料，保留 HW1/HW3。
+- `src/components/CourseDetail.vue`：HW2 顯示三張卡片、作品詳情新分頁、網站 / GitHub / YouTube 按鈕。
+- `src/course-showcase.css`：保留現有卡片視覺樣式。
 
-- 張凱富：臺灣大專校院新生註冊率視覺化；互動網站、GitHub、YouTube（附件 PDF 連結）。
-- 曾辰哲：臺灣少子化與高齡化；GitHub。附件無明確展示與 YouTube 網址，不猜測。
-- 嚴庭亞：香氣圖譜；互動網站、GitHub。附件無 YouTube 網址，不猜測。
+## 本機部署（Windows CMD）
 
-## 上傳
+先備份目前 Repository 中的三個相同檔案，因為本補丁採先前 HW1/HW3 版本為基礎；若已另外手動修改該三個檔案，請先比較差異。
 
-1. 確認本機 `C:\Users\admin\CGVLab-FJU` 是 `git clone` 的專案。若已存在正確 Git 專案，無須再次 Clone。
-2. 解壓縮本 ZIP，將其中 `src` 資料夾**內容**覆蓋到 `C:\Users\admin\CGVLab-FJU\src`（保留 `.git`）。
-3. 在 CMD 逐行執行：
+將 ZIP 的 `src` 資料夾複製到 `C:\Users\admin\CGVLab-FJU\`（不要刪 `.git`），再執行：
 
 ```bat
 cd /d "C:\Users\admin\CGVLab-FJU"
@@ -21,14 +19,19 @@ npm install
 npm run build
 ```
 
-4. 建置成功後：
+確定 build 成功後：
 
 ```bat
-git add -A
-git commit -m "Add 2026 VIS HW1 featured student cards"
+git add src/courseContent.js src/components/CourseDetail.vue src/course-showcase.css
+git commit -m "Add three featured VIS HW2 project cards"
 git push origin main
 ```
 
-5. 在 `https://github.com/cchu-fju/CGVLab-FJU/actions` 看部署，再開啟 `https://cchu-fju.github.io/CGVLab-FJU/#/course/visualization`。
+GitHub Actions：https://github.com/cchu-fju/CGVLab-FJU/actions
+網站：https://cchu-fju.github.io/CGVLab-FJU/#/course/visualization
 
-**注意：** 本 ZIP 只更新三個課程相關檔案，其他網頁不變。不要將整份 ZIP 直接解壓覆蓋到錯誤的子資料夾。若網站上現有 `courseContent.js` 比前一次 YouTube 版更新更晚、包含額外修改，請先比對再覆蓋。
+## 註記
+- 作品資料以使用者提供的三份 HW2 PDF 為準。
+- YouTube ID：張凱富 `Wb4iHk4teng`、陳立穎 `jRY7O2JwRWo`、嚴庭亞 `sObMDqkssig`。
+- HW2 作品詳情網址使用 `?hw2=1`、`?hw2=2`、`?hw2=3`，相容於既有 hash route。
+- 本補丁不修改首頁、雲霧背景、Unity / HCI 或 Vite 設定。
