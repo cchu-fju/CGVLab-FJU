@@ -63,13 +63,13 @@
             <div class="vis-group-links"><a class="vis-icon-link" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`開啟第 ${item.group} 組互動網頁`" title="開啟互動網頁"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M21 3l-10 10"/><path d="M21 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7"/></svg><span>互動網頁</span></a><a v-if="youtubeId(item.youtube)" class="vis-youtube-link" :href="item.youtube" target="_blank" rel="noopener noreferrer" :aria-label="`新視窗開啟第 ${item.group} 組 YouTube 展示影片`" title="觀看 YouTube 展示影片"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.4 3.7-6.4 3.7Z"/></svg><span>YouTube 影片</span></a><a :href="groupDetailLink(item.group)" class="vis-detail-link" target="_blank" rel="noopener noreferrer">作品詳情 ↗</a></div>
           </article>
         </div>
-        <div v-else-if="slug === 'unity' && ai === 0" class="unity-hw2-grid">
-          <article v-for="item in unityHW2Videos" :key="item.id" class="unity-video-card glass-card">
-            <div class="unity-card-heading"><span class="unity-card-number">TOP SELECTED {{ String(item.id).padStart(2,'0') }}</span><span class="unity-card-label">UNITY 2D GAME · FEATURED</span></div>
+        <div v-else-if="slug === 'unity' && (ai === 0 || ai === 1)" class="unity-hw2-grid">
+          <article v-for="item in (ai === 0 ? unityHW2Videos : unityHW3Videos)" :key="item.id" class="unity-video-card glass-card">
+            <div class="unity-card-heading"><span class="unity-card-number">TOP SELECTED {{ String(item.id).padStart(2,'0') }}</span><span class="unity-card-label">{{ ai === 0 ? "UNITY 2D GAME · FEATURED" : "UNITY FORTUNE WHEEL · FEATURED" }}</span></div>
             <h3>{{ item.title }}</h3>
             <p class="unity-student-line"><strong>學生姓名：</strong>{{ item.studentName || '待補資料' }}</p>
             <p class="unity-student-line"><strong>學號：</strong>{{ item.studentId || '待補資料' }}</p>
-            <div class="video-frame"><iframe :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="item.title + ' · Unity 2D 遊戲展示'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="video-frame"><iframe :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="item.title + (ai === 0 ? ' · Unity 2D 遊戲展示' : ' · Unity 占卜輪盤展示')" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
             <a class="unity-video-link" :href="item.youtube" target="_blank" rel="noopener noreferrer" :aria-label="item.title+' 在 YouTube 觀看'">▶ 在 YouTube 開啟 <span aria-hidden="true">↗</span></a>
           </article>
         </div>
@@ -87,7 +87,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import '../course-showcase.css'
-import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured, unityHW2Videos } from '../courseContent'
+import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured, unityHW2Videos, unityHW3Videos } from '../courseContent'
 const props=defineProps({slug:{type:String,required:true}})
 const course=computed(()=>courseContent[props.slug])
 const selectedYear=ref(null)

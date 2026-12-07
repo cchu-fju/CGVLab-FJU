@@ -8,8 +8,8 @@ const tenImages = () => Array.from({ length: 10 }, (_, i) => ({ group: i + 1, ti
 export const courseContent = {
   unity: {
     title: 'Unity 3D 虛擬實境應用', subtitle: 'Unity 3D Virtual Reality Applications', color: '#3279c4',
-    intro: '按下 2026 年份按鈕後，展示作業二至八與期末專案。作業二為 2D 遊戲 Top Selected，收錄六份 YouTube 精選作品；後續作品欄位持續更新。',
-    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected（六份精選作品）' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : '', videos: threeVideos() })),
+    intro: '點選 2026 年份後，展示作業二至八及期末專案。作業二為 2D 遊戲 Top Selected，作業三為占卜輪盤 Top Selected，各收錄六份 YouTube 精選作品。',
+    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected（六份精選作品）' : i === 1 ? '作業三 · HW3｜占卜輪盤 · Top Selected（六份精選作品）' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   visualization: {
@@ -39,6 +39,19 @@ export const unityHW2Videos = [
   { id: 4, title: 'Top Selected 04 · 2D 遊戲', studentName: '陳O宇', studentId: '413OOO522', youtube: 'https://www.youtube.com/watch?v=Ax15bLNvo7c' },
   { id: 5, title: 'Top Selected 05 · 2D 遊戲', studentName: '陳O宥', studentId: '414OOO228', youtube: 'https://www.youtube.com/watch?v=RZ-zY6nfZGs' },
   { id: 6, title: 'Top Selected 06 · 2D 遊戲', studentName: '陳O元', studentId: '414OOO498', youtube: 'https://www.youtube.com/watch?v=aWOb91MaHeU' }
+]
+
+
+// Unity 2026 · HW3 占卜輪盤 · Top Selected（六份精選作品）
+// 依使用者提供的截圖順序與六筆 YouTube 連結一一對應。
+// 姓名中間字、學號中間三碼以大寫 O 遮蔽；原始 YouTube URL 不變。
+export const unityHW3Videos = [
+  { id: 1, title: 'Top Selected 01 · 占卜輪盤', studentName: '何O瑤', studentId: '412OOO484', youtube: 'https://www.youtube.com/watch?v=GxHfc-PjpYE' },
+  { id: 2, title: 'Top Selected 02 · 占卜輪盤', studentName: '陳O宇', studentId: '413OOO522', youtube: 'https://www.youtube.com/watch?v=2UumiYeylv8' },
+  { id: 3, title: 'Top Selected 03 · 占卜輪盤', studentName: '王O鋒', studentId: '414OOO278', youtube: 'https://www.youtube.com/watch?v=8VG984vwVPk' },
+  { id: 4, title: 'Top Selected 04 · 占卜輪盤', studentName: '吳O晟', studentId: '414OOO515', youtube: 'https://www.youtube.com/shorts/7gDUuHbrD2s' },
+  { id: 5, title: 'Top Selected 05 · 占卜輪盤', studentName: '董O彤', studentId: '414OOO351', youtube: 'https://www.youtube.com/watch?v=urjCxNOXjpA' },
+  { id: 6, title: 'Top Selected 06 · 占卜輪盤', studentName: '王O靜', studentId: '414OOO363', youtube: 'https://www.youtube.com/shorts/kdimfuwfop0' }
 ]
 
 
