@@ -1,15 +1,15 @@
 <template>
   <div v-if="course" class="container course-page" :style="{'--course-accent':course.color}">
-    <template v-if="isVISGroupDetail">
+    <template v-if="isVISGroupDetail || isVISHW1Detail">
       <a class="back-link" :href="`${siteBase}#/course/visualization`">← 返回資料分析與視覺化課程</a>
       <section class="vis-detail glass-card" :style="{'--card-accent':selectedGroup.color}">
-        <span class="eyebrow">2026 · DATA ANALYSIS & VISUALIZATION · HW3</span>
-        <div class="vis-detail-num">GROUP {{ String(selectedGroup.group).padStart(2,'0') }}</div>
+        <span class="eyebrow">2026 · DATA ANALYSIS & VISUALIZATION · {{ isVISHW1Detail ? "HW1 · FEATURED WORK" : "HW3" }}</span>
+        <div class="vis-detail-num">{{ isVISHW1Detail ? "FEATURED WORK " + String(selectedGroup.id).padStart(2,"0") : "GROUP " + String(selectedGroup.group).padStart(2,"0") }}</div>
         <h1>{{ selectedGroup.title }}</h1>
         <p class="course-subtitle">{{ selectedGroup.subtitle }}</p>
         <p class="vis-members"><strong>組員：</strong>{{ selectedGroup.members }}</p>
         <p>{{ selectedGroup.description }}</p>
-        <div class="vis-detail-actions"><a class="btn primary" :href="selectedGroup.url" target="_blank" rel="noopener noreferrer" aria-label="在新視窗開啟互動網頁">↗ 開啟互動網頁</a><a v-if="selectedGroup.youtube" class="btn outline" :href="selectedGroup.youtube" target="_blank" rel="noopener noreferrer">▶ YouTube 作品影片</a></div>
+        <div class="vis-detail-actions"><a v-if="selectedGroup.url" class="btn primary" :href="selectedGroup.url" target="_blank" rel="noopener noreferrer" aria-label="在新視窗開啟互動網頁">↗ 開啟互動網頁</a><a v-if="selectedGroup.github" class="btn outline" :href="selectedGroup.github" target="_blank" rel="noopener noreferrer">⌘ GitHub 程式碼</a><a v-if="selectedGroup.youtube" class="btn outline" :href="selectedGroup.youtube" target="_blank" rel="noopener noreferrer">▶ YouTube 作品影片</a></div>
         <div v-if="youtubeId(selectedGroup.youtube)" class="video-frame vis-detail-video"><iframe :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(selectedGroup.youtube)" :title="selectedGroup.title+'作品影片'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
         <p class="vis-source-note">互動網頁由各組學生自行維護，點擊外部連結會在新分頁開啟。作品內容及研究結論均為學生課堂成果。</p>
       </section>
@@ -24,7 +24,22 @@
     <template v-if="course.assignments && (slug !== 'visualization' || selectedYear === 2026)">
       <section v-for="(a,ai) in course.assignments" :key="ai" class="course-section" :id="'assignment-'+(ai+1)">
         <div class="course-section-title"><span class="color-marker">{{ String(ai+1).padStart(2,'0') }}</span><div><span class="eyebrow">ASSIGNMENT</span><h2>{{a.title}}</h2><p v-if="a.description">{{a.description}}</p></div></div>
-        <div v-if="slug === 'visualization' && ai === 2" class="vis-groups-grid">
+        <div v-if="slug === 'visualization' && ai === 0" class="vis-groups-grid vis-featured-grid">
+          <article v-for="item in visHW1Featured" :key="item.id" class="vis-group-card glass-card" :style="{'--card-accent':item.color}">
+            <div class="vis-group-cover" aria-hidden="true"><span class="cover-year">115-1 · 2026 · HW1</span><span class="cover-symbol">{{ item.symbol }}</span><span class="cover-topic">{{ item.category }}</span></div>
+            <div class="vis-group-index">優秀作業 · WORK {{ String(item.id).padStart(2,'0') }}</div>
+            <h3><a class="vis-card-primary-link" :href="hw1DetailLink(item.id)" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
+            <p class="vis-group-members">{{ item.members }}</p>
+            <p>{{ item.description }}</p>
+            <div class="vis-group-links">
+              <a v-if="item.url" class="vis-icon-link" :href="item.url" target="_blank" rel="noopener noreferrer">↗ <span>互動網頁</span></a>
+              <a class="vis-github-link" :href="item.github" target="_blank" rel="noopener noreferrer">⌘ <span>GitHub</span></a>
+              <a v-if="youtubeId(item.youtube)" class="vis-youtube-link" :href="item.youtube" target="_blank" rel="noopener noreferrer">▶ <span>YouTube</span></a>
+              <a :href="hw1DetailLink(item.id)" class="vis-detail-link" target="_blank" rel="noopener noreferrer">作品詳情 ↗</a>
+            </div>
+          </article>
+        </div>
+        <div v-else-if="slug === 'visualization' && ai === 2" class="vis-groups-grid">
           <article v-for="item in visHW3Groups" :key="item.group" class="vis-group-card glass-card" :style="{'--card-accent':item.color}">
             <div class="vis-group-cover" aria-hidden="true"><span class="cover-year">115-1 · 2026</span><span class="cover-symbol">{{ item.symbol || "◈" }}</span><span class="cover-topic">{{ item.category || "VISUAL ANALYTICS" }}</span></div><div class="vis-group-index">第 {{ item.group }} 組 · 2026 HW3</div>
             <h3><a class="vis-card-primary-link" :href="groupDetailLink(item.group)" target="_blank" rel="noopener noreferrer" :aria-label="`新視窗開啟第 ${item.group} 組作品詳情`">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
@@ -47,15 +62,20 @@
 <script setup>
 import { computed, ref } from 'vue'
 import '../course-showcase.css'
-import { courseContent, visHW3Groups } from '../courseContent'
+import { courseContent, visHW3Groups, visHW1Featured } from '../courseContent'
 const props=defineProps({slug:{type:String,required:true}})
 const course=computed(()=>courseContent[props.slug])
 const selectedYear=ref(null)
 const siteBase=import.meta.env.BASE_URL
-const groupParam=new URLSearchParams(window.location.search).get('hw3')
+const params=new URLSearchParams(window.location.search)
+const hw1Param=params.get('hw1')
+const hw1Number=hw1Param===null?NaN:Number(hw1Param)
+const isVISHW1Detail=computed(()=>props.slug==='visualization' && Number.isInteger(hw1Number) && hw1Number>=1 && hw1Number<=3)
+const groupParam=params.get('hw3')
 const groupNumber=groupParam===null?NaN:Number(groupParam)
 const isVISGroupDetail=computed(()=>props.slug==='visualization' && Number.isInteger(groupNumber) && groupNumber>=1 && groupNumber<=7)
-const selectedGroup=computed(()=>visHW3Groups.find(item=>item.group===groupNumber))
+const selectedGroup=computed(()=>isVISHW1Detail.value ? visHW1Featured.find(item=>item.id===hw1Number) : visHW3Groups.find(item=>item.group===groupNumber))
+function hw1DetailLink(id){return `${siteBase}?hw1=${id}#/course/visualization`}
 function groupDetailLink(group){return `${siteBase}?hw3=${group}#/course/visualization`}
 function youtubeId(value){if(!value)return '';const s=String(value).trim();if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;try{const u=new URL(s);if(!['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com','youtu.be','www.youtu.be'].includes(u.hostname))return '';const id=u.hostname.includes('youtu.be')?u.pathname.slice(1).split('/')[0]:u.pathname.startsWith('/shorts/')||u.pathname.startsWith('/embed/')?u.pathname.split('/')[2]:u.searchParams.get('v');return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:''}catch{return ''}}
 function assetPath(path){if(/^(https?:)?\/\//.test(path))return path;return import.meta.env.BASE_URL+path.replace(/^\//,'')}

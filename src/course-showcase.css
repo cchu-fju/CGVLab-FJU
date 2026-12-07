@@ -38,3 +38,8 @@
 .vis-youtube-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:11px;background:#c4302b;color:#fff!important;font-size:17px;font-weight:750;text-decoration:none;box-shadow:0 3px 12px rgba(196,48,43,.16)}
 .vis-youtube-link:hover,.vis-youtube-link:focus-visible{background:#a92320;text-decoration:none;outline-offset:3px}
 .vis-youtube-link svg{flex:none}
+
+/* HW1 優秀作業：卡片與 GitHub 按鈕 */
+.vis-featured-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.vis-github-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid #44546a;border-radius:11px;color:#24354b!important;background:rgba(255,255,255,.85);font-size:17px;font-weight:750;text-decoration:none}
+.vis-github-link:hover,.vis-github-link:focus-visible{background:#e7edf5;outline-offset:3px}

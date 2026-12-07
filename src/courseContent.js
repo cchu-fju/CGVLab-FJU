@@ -14,7 +14,7 @@ export const courseContent = {
   },
   visualization: {
     title: '資料分析與視覺化', subtitle: 'Data Analysis and Visualization', color: '#159b79',
-    intro: '點選 2026 年份即可展開作業一至三，其中作業三展示七組新聞視覺化互動網頁與獨立作品詳情；期末專案保留 10 組影片欄位。',
+    intro: '點選 2026 年份展開作業一至三：HW1 收錄三份優秀視覺化作品卡片，HW3 展示七組新聞視覺化互動網站；期末專案保留 10 組影片欄位。',
     assignments: Array.from({ length: 3 }, (_, i) => ({ title: i === 2 ? '作業三 · HW3｜新聞資料視覺化（七組互動作品）' : `作業 ${i + 1} · HW${i + 1}`, description: '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
@@ -95,5 +95,41 @@ export const visHW3Groups = [
     description: '分析捷運站周邊 YouBike 晨間庫存，以熱圖、站點比較及事件時間軸呈現缺車情況。',
     url: 'https://fju-csie-vis.github.io/1151VIS-HW3-414085105-YinSiaoChen/',
     youtube: 'https://youtu.be/H7Kj_BwIDEA'
+  }
+]
+
+
+// 2026 年資料分析與視覺化應用 HW1：三份優秀作業。資料依學生繳交之 PDF/DOCX 整理。
+// 若學生尚未提供線上展示或 YouTube，對應欄位保持空字串，網頁不顯示無效按鈕。
+export const visHW1Featured = [
+  {
+    id: 1, symbol: '◉', category: 'HIGHER EDUCATION', color: '#3279c4',
+    title: '臺灣大專校院新生註冊率視覺化分析',
+    subtitle: '招生規模、註冊率與公私立學校趨勢',
+    members: '張凱富（415085011）',
+    description: '使用教育部校務資訊公開資料，比較大專校院招生規模、106–114 學年度新生註冊率及公私立差異。透過互動散佈圖、時間折線與 60% 關注參考線進行探索。',
+    url: 'https://powerkaifu.github.io/1151VIS-HW1-415085011-CHANG-KAI-FU/',
+    github: 'https://github.com/powerkaifu/1151VIS-HW1-415085011-CHANG-KAI-FU',
+    youtube: 'https://youtu.be/h4qLvrDxdoE'
+  },
+  {
+    id: 2, symbol: '⌁', category: 'DEMOGRAPHIC TRENDS', color: '#159b79',
+    title: '臺灣少子化與高齡化：長期趨勢視覺化',
+    subtitle: '出生數、老年人口比例與連動折線圖',
+    members: '曾辰哲（414085208）',
+    description: '整合內政部出生數與人口年齡結構資料，以兩張上下連動的時間序列圖呈現出生數下降及高齡化趨勢，並標示 2025 年跨越 20% 超高齡社會門檻。',
+    url: '',
+    github: 'https://github.com/Irving0522/1151VIS-HW1-414085208-TsengChenChe',
+    youtube: ''
+  },
+  {
+    id: 3, symbol: '✿', category: 'SCENT ATLAS', color: '#925bc8',
+    title: '香氣圖譜：品牌香氣元素視覺化',
+    subtitle: '10 個品牌 × 50 款香水 × 14 類香氣元素',
+    members: '嚴庭亞（415085047）',
+    description: '蒐集十個品牌共五十款香水的香氣描述，以 D3.js 點陣圖比較品牌與香氣類別；圓點面積表示提及款數，點選後顯示香水明細與資料來源。',
+    url: 'https://victorien1963.github.io/1151VIS-HW1-415085047-YEN-TING-YA/',
+    github: 'https://github.com/victorien1963/1151VIS-HW1-415085047-YEN-TING-YA',
+    youtube: ''
   }
 ]
