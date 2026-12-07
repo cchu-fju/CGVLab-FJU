@@ -17,7 +17,7 @@
     <template v-else>
     <a class="back-link" href="#teaching">← 返回 Teaching 課程列表</a>
     <div class="course-hero glass-card"><span class="eyebrow">CGV LAB · TEACHING SHOWCASE</span><h1>{{ course.title }}</h1><p class="course-subtitle">{{ course.subtitle }}</p><p>{{ course.intro }}</p><span class="pending-note">展示欄位已建立 · 影片與圖片將於取得授權後逐步更新</span></div>
-    <div v-if="slug === 'visualization' || slug === 'unity'" class="vis-year-selector glass-card" :class="{'unity-year-selector':slug === 'unity'}">
+    <div v-if="['visualization','unity','hci'].includes(slug)" class="vis-year-selector glass-card" :class="{'unity-year-selector':slug === 'unity'}">
       <div><span class="eyebrow">COURSE ARCHIVE · 年度作品</span><h2>選擇課程年份</h2><p>請點選年份，載入該年度的作業、互動作品與期末專案。</p></div>
       <button type="button" class="vis-year-button" :aria-pressed="selectedYear === 2026" @click="selectedYear = selectedYear === 2026 ? null : 2026">2026 年 <span>{{ selectedYear === 2026 ? '收合 −' : '展開 ＋' }}</span></button>
     </div>
@@ -79,7 +79,22 @@
         <div class="media-grid"><article v-for="item in course.finalProjects" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="video-frame"><iframe v-if="youtubeId(item.youtube)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="`第 ${item.group} 組期末專案`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>YouTube 作品影片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div></article></div>
       </section>
     </template>
-    <template v-if="course.galleries"><section v-for="gallery in course.galleries" :key="gallery.id" class="course-section" :id="gallery.id"><div class="course-section-title"><span class="color-marker">✦</span><div><span class="eyebrow">STUDENT PROTOTYPES</span><h2>{{gallery.title}}</h2></div></div><div class="media-grid"><article v-for="item in gallery.items" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="image-frame"><img v-if="item.image" :src="assetPath(item.image)" :alt="item.title||`第 ${item.group} 組作品`" loading="lazy"/><div v-else class="media-placeholder"><span class="placeholder-icon">▧</span><strong>Prototype 作品圖片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div><p v-if="item.description">{{item.description}}</p></article></div></section></template>
+    <template v-if="course.galleries && (slug !== 'hci' || selectedYear === 2026)"><section v-for="gallery in course.galleries" :key="gallery.id" class="course-section" :id="gallery.id"><div class="course-section-title"><span class="color-marker">✦</span><div><span class="eyebrow">STUDENT PROTOTYPES</span><h2>{{gallery.title}}</h2></div></div><!-- HCI_LOFI_2026_VERIFIED: show all ten group cards, not original placeholders -->
+<div v-if="slug === 'hci' && gallery.id === 'lowfi'" class="hci-lofi-grid">
+  <article v-for="item in hciLowfi2026" :key="item.group" class="hci-lofi-card glass-card" :style="{'--hci-accent':item.color}">
+    <div class="hci-lofi-preview"><img :src="assetPath(item.image)" :alt="'第'+item.group+'組 '+item.title+' 低擬真原型照片'" loading="lazy"></div>
+    <div class="hci-lofi-card-body">
+      <span class="hci-lofi-tag">2026 · LOW-FI PROTOTYPE · GROUP {{ String(item.group).padStart(2,'0') }}</span>
+      <h3>{{item.title}}</h3>
+      <p>{{item.description}}</p>
+      <p class="hci-lofi-muted"><strong>組員：</strong><template v-if="item.members.length">{{ item.members.map(m=>m.name+'（'+m.id+'）').join('、') }}</template><span v-else>姓名與學號待確認</span></p>
+      <div v-if="item.slides" class="hci-lofi-actions"><a class="hci-lofi-action" :href="item.slides" target="_blank" rel="noopener noreferrer" :aria-label="'另開第'+item.group+'組投影片'">▣ 查看 Low-fi 投影片 ↗</a></div>
+      <p v-else class="hci-lofi-missing">投影片連結待補</p>
+      <p v-if="item.note" class="hci-lofi-note">{{item.note}}</p>
+    </div>
+  </article>
+</div>
+<div v-else class="media-grid"><article v-for="item in gallery.items" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="image-frame"><img v-if="item.image" :src="assetPath(item.image)" :alt="item.title||`第 ${item.group} 組作品`" loading="lazy"/><div v-else class="media-placeholder"><span class="placeholder-icon">▧</span><strong>Prototype 作品圖片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div><p v-if="item.description">{{item.description}}</p></article></div></section></template>
     <div class="course-end"><a class="btn primary" href="#teaching">← 返回所有課程</a></div>
     </template>
   </div>
@@ -87,6 +102,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 import '../course-showcase.css'
+import '../hci-lowfi.css'
+import { hciLowfi2026 } from '../hciLowfi2026'
 import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured, unityHW2Videos, unityHW3Videos, unityHW4Videos, unityHW5Videos, unityHW6Videos } from '../courseContent'
 const props=defineProps({slug:{type:String,required:true}})
 const course=computed(()=>courseContent[props.slug])
