@@ -33,3 +33,8 @@
 .vis-card-primary-link:after{content:"";position:absolute;inset:0;z-index:1}.vis-card-primary-link:focus-visible:after{outline:4px solid var(--card-accent);outline-offset:-5px}
 .vis-group-links{position:relative;z-index:2}.vis-group-links a{position:relative}.vis-group-card h3{min-height:60px}
 @media(max-width:700px){.vis-group-cover{height:125px}.cover-symbol{font-size:67px}}
+
+/* HW3: show YouTube icon only for projects with a verified video URL. */
+.vis-youtube-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:11px;background:#c4302b;color:#fff!important;font-size:17px;font-weight:750;text-decoration:none;box-shadow:0 3px 12px rgba(196,48,43,.16)}
+.vis-youtube-link:hover,.vis-youtube-link:focus-visible{background:#a92320;text-decoration:none;outline-offset:3px}
+.vis-youtube-link svg{flex:none}
