@@ -17,11 +17,11 @@
     <template v-else>
     <a class="back-link" href="#teaching">← 返回 Teaching 課程列表</a>
     <div class="course-hero glass-card"><span class="eyebrow">CGV LAB · TEACHING SHOWCASE</span><h1>{{ course.title }}</h1><p class="course-subtitle">{{ course.subtitle }}</p><p>{{ course.intro }}</p><span class="pending-note">展示欄位已建立 · 影片與圖片將於取得授權後逐步更新</span></div>
-    <div v-if="slug === 'visualization'" class="vis-year-selector glass-card">
+    <div v-if="slug === 'visualization' || slug === 'unity'" class="vis-year-selector glass-card" :class="{'unity-year-selector':slug === 'unity'}">
       <div><span class="eyebrow">COURSE ARCHIVE · 年度作品</span><h2>選擇課程年份</h2><p>請點選年份，載入該年度的作業、互動作品與期末專案。</p></div>
       <button type="button" class="vis-year-button" :aria-pressed="selectedYear === 2026" @click="selectedYear = selectedYear === 2026 ? null : 2026">2026 年 <span>{{ selectedYear === 2026 ? '收合 −' : '展開 ＋' }}</span></button>
     </div>
-    <template v-if="course.assignments && (slug !== 'visualization' || selectedYear === 2026)">
+    <template v-if="course.assignments && (!['visualization','unity'].includes(slug) || selectedYear === 2026)">
       <section v-for="(a,ai) in course.assignments" :key="ai" class="course-section" :id="'assignment-'+(ai+1)">
         <div class="course-section-title"><span class="color-marker">{{ String(ai+1).padStart(2,'0') }}</span><div><span class="eyebrow">ASSIGNMENT</span><h2>{{a.title}}</h2><p v-if="a.description">{{a.description}}</p></div></div>
         <div v-if="slug === 'visualization' && ai === 0" class="vis-groups-grid vis-featured-grid">
@@ -63,6 +63,16 @@
             <div class="vis-group-links"><a class="vis-icon-link" :href="item.url" target="_blank" rel="noopener noreferrer" :aria-label="`開啟第 ${item.group} 組互動網頁`" title="開啟互動網頁"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M21 3l-10 10"/><path d="M21 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7"/></svg><span>互動網頁</span></a><a v-if="youtubeId(item.youtube)" class="vis-youtube-link" :href="item.youtube" target="_blank" rel="noopener noreferrer" :aria-label="`新視窗開啟第 ${item.group} 組 YouTube 展示影片`" title="觀看 YouTube 展示影片"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.4 3.7-6.4 3.7Z"/></svg><span>YouTube 影片</span></a><a :href="groupDetailLink(item.group)" class="vis-detail-link" target="_blank" rel="noopener noreferrer">作品詳情 ↗</a></div>
           </article>
         </div>
+        <div v-else-if="slug === 'unity' && ai === 0" class="unity-hw2-grid">
+          <article v-for="item in unityHW2Videos" :key="item.id" class="unity-video-card glass-card">
+            <div class="unity-card-heading"><span class="unity-card-number">WORK {{ String(item.id).padStart(2,'0') }}</span><span class="unity-card-label">UNITY 2D GAME</span></div>
+            <h3>{{ item.title }}</h3>
+            <p class="unity-student-line"><strong>學生姓名：</strong>{{ item.studentName || '待補資料' }}</p>
+            <p class="unity-student-line"><strong>學號：</strong>{{ item.studentId || '待補資料' }}</p>
+            <div class="video-frame"><iframe :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="item.title + ' · Unity 2D 遊戲展示'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <a class="unity-video-link" :href="item.youtube" target="_blank" rel="noopener noreferrer" :aria-label="item.title+' 在 YouTube 觀看'">▶ 在 YouTube 開啟 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
         <div v-else class="media-grid"><article v-for="(video,i) in a.videos" :key="i" class="media-card glass-card"><h3>影片 {{i+1}} / YouTube Video {{i+1}}</h3><div class="video-frame"><iframe v-if="youtubeId(video)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(video)" :title="`${a.title} 影片 ${i+1}`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>影片預留位置</strong><small>尚未設定 YouTube 影片</small></div></div></article></div>
       </section>
       <section class="course-section" id="final-projects"><div class="course-section-title"><span class="color-marker">★</span><div><span class="eyebrow">FINAL PROJECT</span><h2>期末專案 · 10 組影片展示</h2></div></div>
@@ -77,7 +87,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import '../course-showcase.css'
-import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured } from '../courseContent'
+import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured, unityHW2Videos } from '../courseContent'
 const props=defineProps({slug:{type:String,required:true}})
 const course=computed(()=>courseContent[props.slug])
 const selectedYear=ref(null)

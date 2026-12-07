@@ -43,3 +43,18 @@
 .vis-featured-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .vis-github-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid #44546a;border-radius:11px;color:#24354b!important;background:rgba(255,255,255,.85);font-size:17px;font-weight:750;text-decoration:none}
 .vis-github-link:hover,.vis-github-link:focus-visible{background:#e7edf5;outline-offset:3px}
+
+/* Unity 2026 年份按鈕與 HW2 六張 2D 遊戲影片卡片 */
+.unity-year-selector{border-top-color:#3279c4}
+.unity-year-selector .vis-year-button{border-color:#3279c4;background:#3279c4;box-shadow:0 6px 20px #3279c425}
+.unity-hw2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:22px}
+.unity-video-card{padding:22px;border-top:6px solid #3279c4;display:flex;flex-direction:column;gap:12px;min-width:0}
+.unity-card-heading{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.unity-card-number{color:#2364a5;font-size:16px;font-weight:800;letter-spacing:.08em}
+.unity-card-label{font-size:13px;font-weight:800;letter-spacing:.10em;color:#57708d}
+.unity-video-card h3{font-size:23px;line-height:1.4;margin:0}
+.unity-student-line{font-size:18px;line-height:1.5;margin:0;color:#334863}
+.unity-video-card .video-frame{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111b2c;margin-top:6px}
+.unity-video-card .video-frame iframe{width:100%;height:100%;border:0}
+.unity-video-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#bb2929;color:#fff!important;border-radius:11px;font-size:17px;font-weight:700;padding:11px 16px;text-decoration:none;margin-top:auto}
+.unity-video-link:hover,.unity-video-link:focus-visible{background:#942020;outline-offset:3px}
