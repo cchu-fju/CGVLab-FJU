@@ -9,7 +9,7 @@ export const courseContent = {
   unity: {
     title: 'Unity 3D 虛擬實境應用', subtitle: 'Unity 3D Virtual Reality Applications', color: '#3279c4',
     intro: '點選 2026 年份後，展示作業二至八及期末專案。作業二為 2D 遊戲、作業三為占卜輪盤、作業四為導演飛行器物件及 UI，均設有 Top Selected 影片卡片。',
-    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected' : i === 1 ? '作業三 · HW3｜占卜輪盤 · Top Selected' : i === 2 ? '作業四 · HW4｜導演飛行器物件及 UI · Top Selected' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : i === 2 ? 'Top Selected｜六份飛行器物件、導演鏡頭及 UI 設計展示作品。' : '', videos: threeVideos() })),
+    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected' : i === 1 ? '作業三 · HW3｜占卜輪盤 · Top Selected' : i === 2 ? '作業四 · HW4｜導演飛行器物件及 UI · Top Selected' : i === 4 ? '作業六 · HW6' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : i === 2 ? 'Top Selected｜六份飛行器物件、導演鏡頭及 UI 設計展示作品。' : i === 4 ? 'Top Selected｜六份 Unity 作業六精選作品，附 YouTube 影片及去識別化學生資料。' : '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   visualization: {
@@ -65,6 +65,20 @@ export const unityHW4Videos = [
   { id: 4, title: 'Top Selected 04 · 導演飛行器物件及 UI', studentName: '劉O齊', studentId: '414OOO430', youtube: 'https://www.youtube.com/watch?v=e6WTyaSD-vs' },
   { id: 5, title: 'Top Selected 05 · 導演飛行器物件及 UI', studentName: '尚O妃', studentId: 'F15OOO011', youtube: 'https://www.youtube.com/watch?v=P1qIo1lqpV4' },
   { id: 6, title: 'Top Selected 06 · 導演飛行器物件及 UI', studentName: '萬O語', studentId: 'F15OOO011', youtube: 'https://www.youtube.com/watch?v=NsC1WdRk28E' }
+]
+
+
+
+// Unity 2026 · 作業六 HW6 · Top Selected
+// 依使用者提供的六位學生順序配對 YouTube；學號與姓名使用與 HW2～HW4 相同的遮蔽規則。
+// 作業六正式主題名稱尚未提供，先保留中性標題。
+export const unityHW6Videos = [
+  { id: 1, title: 'Top Selected 01 · 作業六', studentName: '劉O昇', studentId: '412OOO462', youtube: 'https://www.youtube.com/watch?v=HD2Kt1-dUbQ' },
+  { id: 2, title: 'Top Selected 02 · 作業六', studentName: '何O瑤', studentId: '412OOO484', youtube: 'https://www.youtube.com/watch?v=IqAvxpD6HIA' },
+  { id: 3, title: 'Top Selected 03 · 作業六', studentName: '李O蓁', studentId: '414OOO589', youtube: 'https://www.youtube.com/watch?v=MdL2qAVSggU' },
+  { id: 4, title: 'Top Selected 04 · 作業六', studentName: '黃O芯', studentId: '414OOO210', youtube: 'https://www.youtube.com/watch?v=abLfCuX3UCk' },
+  { id: 5, title: 'Top Selected 05 · 作業六', studentName: '歐O涵', studentId: '414OOO624', youtube: 'https://www.youtube.com/watch?v=CRZ7cnShYeo' },
+  { id: 6, title: 'Top Selected 06 · 作業六', studentName: '尚O妃', studentId: 'F15OOO011', youtube: 'https://www.youtube.com/watch?v=mGydaexTjbM' }
 ]
 
 // 115-1 資料分析與視覺化應用 · 2026 作業三（新聞視覺化）七組作品。
