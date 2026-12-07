@@ -8,8 +8,8 @@ const tenImages = () => Array.from({ length: 10 }, (_, i) => ({ group: i + 1, ti
 export const courseContent = {
   unity: {
     title: 'Unity 3D 虛擬實境應用', subtitle: 'Unity 3D Virtual Reality Applications', color: '#3279c4',
-    intro: '按下 2026 年份按鈕後，展示作業二至八與期末專案。作業二為 2D 遊戲實作，已收錄六份 YouTube 學生作品；後續作品欄位持續更新。',
-    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲實作（六份影片作品）' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? '使用 Unity 與 C# 完成 2D 遊戲作品，點選影片即可播放。' : '', videos: threeVideos() })),
+    intro: '按下 2026 年份按鈕後，展示作業二至八與期末專案。作業二為 2D 遊戲 Top Selected，收錄六份 YouTube 精選作品；後續作品欄位持續更新。',
+    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲 · Top Selected（六份精選作品）' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   visualization: {
@@ -29,17 +29,16 @@ export const courseContent = {
 }
 
 
-// Unity 2026 · 作業二（2D 遊戲）六份影片。
-// studentName / studentId 需依正式學生名單填寫；目前 YouTube 網址未能核實與姓名、學號的對應關係。
-// 例：studentName: '王小明', studentId: '513170001'（僅示範，切勿直接使用）。
-// 保留原始影片連結，不要修改其中的 YouTube ID。
+// Unity 2026 · HW2 2D Game · Top Selected（六份精選作品）
+// 姓名中間字及學號中間三碼以 O 遮蔽；影片排列依使用者指定 work01–work06。
+// 外部 YouTube 網址仍可透露身分資訊；本站僅對顯示欄位去識別化。
 export const unityHW2Videos = [
-  { id: 1, title: '2D 遊戲作品 01', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=3CQoHfLvPxg' },
-  { id: 2, title: '2D 遊戲作品 02', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=FsVkyHK1I68' },
-  { id: 3, title: '2D 遊戲作品 03', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=bKOsY28V6rc' },
-  { id: 4, title: '2D 遊戲作品 04', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=Ax15bLNvo7c' },
-  { id: 5, title: '2D 遊戲作品 05', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=RZ-zY6nfZGs' },
-  { id: 6, title: '2D 遊戲作品 06', studentName: '', studentId: '', youtube: 'https://www.youtube.com/watch?v=aWOb91MaHeU' }
+  { id: 1, title: 'Top Selected 01 · 2D 遊戲', studentName: '董O彤', studentId: '414OOO351', youtube: 'https://www.youtube.com/watch?v=3CQoHfLvPxg' },
+  { id: 2, title: 'Top Selected 02 · 2D 遊戲', studentName: '劉O昇', studentId: '412OOO462', youtube: 'https://www.youtube.com/watch?v=FsVkyHK1I68' },
+  { id: 3, title: 'Top Selected 03 · 2D 遊戲', studentName: '何O瑤', studentId: '412OOO484', youtube: 'https://www.youtube.com/watch?v=bKOsY28V6rc' },
+  { id: 4, title: 'Top Selected 04 · 2D 遊戲', studentName: '陳O宇', studentId: '413OOO522', youtube: 'https://www.youtube.com/watch?v=Ax15bLNvo7c' },
+  { id: 5, title: 'Top Selected 05 · 2D 遊戲', studentName: '陳O宥', studentId: '414OOO228', youtube: 'https://www.youtube.com/watch?v=RZ-zY6nfZGs' },
+  { id: 6, title: 'Top Selected 06 · 2D 遊戲', studentName: '陳O元', studentId: '414OOO498', youtube: 'https://www.youtube.com/watch?v=aWOb91MaHeU' }
 ]
 
 

@@ -27,7 +27,7 @@
         <div v-if="slug === 'visualization' && ai === 0" class="vis-groups-grid vis-featured-grid">
           <article v-for="item in visHW1Featured" :key="item.id" class="vis-group-card glass-card" :style="{'--card-accent':item.color}">
             <div class="vis-group-cover" aria-hidden="true"><span class="cover-year">115-1 · 2026 · HW1</span><span class="cover-symbol">{{ item.symbol }}</span><span class="cover-topic">{{ item.category }}</span></div>
-            <div class="vis-group-index">優秀作業 · WORK {{ String(item.id).padStart(2,'0') }}</div>
+            <div class="vis-group-index">優秀作業 · TOP SELECTED {{ String(item.id).padStart(2,'0') }}</div>
             <h3><a class="vis-card-primary-link" :href="hw1DetailLink(item.id)" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
             <p class="vis-group-members">{{ item.members }}</p>
             <p>{{ item.description }}</p>
@@ -42,7 +42,7 @@
         <div v-else-if="slug === 'visualization' && ai === 1" class="vis-groups-grid vis-featured-grid">
           <article v-for="item in visHW2Featured" :key="item.id" class="vis-group-card glass-card" :style="{'--card-accent':item.color}">
             <div class="vis-group-cover" aria-hidden="true"><span class="cover-year">115-1 · 2026 · HW2</span><span class="cover-symbol">{{ item.symbol }}</span><span class="cover-topic">{{ item.category }}</span></div>
-            <div class="vis-group-index">優秀作業 · WORK {{ String(item.id).padStart(2,'0') }}</div>
+            <div class="vis-group-index">優秀作業 · TOP SELECTED {{ String(item.id).padStart(2,'0') }}</div>
             <h3><a class="vis-card-primary-link" :href="hw2DetailLink(item.id)" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
             <p class="vis-group-members">{{ item.members }}</p>
             <p>{{ item.description }}</p>
@@ -65,7 +65,7 @@
         </div>
         <div v-else-if="slug === 'unity' && ai === 0" class="unity-hw2-grid">
           <article v-for="item in unityHW2Videos" :key="item.id" class="unity-video-card glass-card">
-            <div class="unity-card-heading"><span class="unity-card-number">WORK {{ String(item.id).padStart(2,'0') }}</span><span class="unity-card-label">UNITY 2D GAME</span></div>
+            <div class="unity-card-heading"><span class="unity-card-number">TOP SELECTED {{ String(item.id).padStart(2,'0') }}</span><span class="unity-card-label">UNITY 2D GAME · FEATURED</span></div>
             <h3>{{ item.title }}</h3>
             <p class="unity-student-line"><strong>學生姓名：</strong>{{ item.studentName || '待補資料' }}</p>
             <p class="unity-student-line"><strong>學號：</strong>{{ item.studentId || '待補資料' }}</p>
