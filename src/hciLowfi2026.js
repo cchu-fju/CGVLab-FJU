@@ -244,7 +244,7 @@ export const hciLowfi2026 = [
     "group": 10,
     "title": "AI TOWN 的 Music 按鈕提出 UI/UX 方案",
     "description": "針對 AI TOWN Music 按鈕提出 UI/UX 介面方案。",
-    "image": "student-work/hci/lowfi-2026/g10.webp",
+    "image": "student-work/hci/lowfi-2026/g10-ai-town-20261207.webp",
     "slides": "https://docs.google.com/presentation/d/1J5SoEdz6zucK1MphL_SJhNFNPV2uO7u3/edit?slide=id.h6508919ef45aa473_3_944#slide=id.h6508919ef45aa473_3_944",
     "note": "",
     "members": [
