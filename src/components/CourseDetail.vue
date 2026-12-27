@@ -95,6 +95,26 @@
     </div>
   </article>
 </div>
+<!-- HCI_HIFI_2026_GALLERY: final slides and videos use Low-fi titles/members -->
+<div v-else-if="slug === 'hci' && gallery.id === 'hifi'" class="hci-hifi-grid">
+  <article v-for="item in hciHifi2026" :key="item.group" class="hci-hifi-card glass-card" :style="{'--hci-accent':item.color}">
+    <div class="hci-hifi-body">
+      <span class="hci-hifi-tag">2026 · HI-FI PROTOTYPE · GROUP {{ String(item.group).padStart(2,'0') }}</span>
+      <h3>{{ item.title }}</h3>
+      <div class="hci-hifi-member-list"><strong>組員：</strong><template v-if="item.members && item.members.length"><span v-for="(member,index) in item.members" :key="index">{{ member.id }} {{ member.name }}</span></template><span v-else>組員資料待補</span></div>
+      <div class="hci-hifi-frame">
+        <iframe v-if="youtubeId(item.youtube)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="'第'+item.group+'組 '+item.title+' Hi-fi Prototype Demo'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div v-else class="hci-hifi-empty">期末 Demo 影片待補</div>
+      </div>
+      <div class="hci-hifi-links">
+        <a v-if="item.slides" class="hci-hifi-link" :href="item.slides" target="_blank" rel="noopener noreferrer" :aria-label="'開啟第'+item.group+'組 Hi-fi 期末簡報'">▣ 期末簡報 ↗</a>
+        <a v-if="item.youtube" class="hci-hifi-link" :href="item.youtube" target="_blank" rel="noopener noreferrer" :aria-label="'開啟第'+item.group+'組 YouTube Demo'">▶ YouTube ↗</a>
+        <span v-if="!item.slides && !item.youtube" class="hci-hifi-pending">期末簡報與影片待補</span>
+      </div>
+    </div>
+  </article>
+</div>
+
 <div v-else class="media-grid"><article v-for="item in gallery.items" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="image-frame"><img v-if="item.image" :src="assetPath(item.image)" :alt="item.title||`第 ${item.group} 組作品`" loading="lazy"/><div v-else class="media-placeholder"><span class="placeholder-icon">▧</span><strong>Prototype 作品圖片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div><p v-if="item.description">{{item.description}}</p></article></div></section></template>
     <div class="course-end"><a class="btn primary" href="#teaching">← 返回所有課程</a></div>
     </template>
@@ -106,6 +126,8 @@ import UnityFinal2026 from './UnityFinal2026.vue'
 import '../course-showcase.css'
 import '../hci-lowfi.css'
 import { hciLowfi2026 } from '../hciLowfi2026'
+import { hciHifi2026 } from '../hciHifi2026'
+import '../hci-hifi.css'
 import { courseContent, visHW3Groups, visHW1Featured, visHW2Featured, unityHW2Videos, unityHW3Videos, unityHW4Videos, unityHW5Videos, unityHW6Videos } from '../courseContent'
 import { unityHW7Videos } from '../unityHW7Videos'
 const props=defineProps({slug:{type:String,required:true}})
