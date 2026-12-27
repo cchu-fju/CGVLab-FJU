@@ -9,7 +9,7 @@ export const courseContent = {
   unity: {
     title: 'Unity 3D 虛擬實境應用', subtitle: 'Unity 3D Virtual Reality Applications', color: '#3279c4',
     intro: '點選 2026 年份後，展示作業二至八及期末專案。作業二為 2D 遊戲、作業三為占卜輪盤、作業四為導演飛行器物件及 UI、作業五為寶可夢風格場景建立，作業六為關卡設計，均設有 Top Selected 影片卡片。',
-    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲' : i === 1 ? '作業三 · HW3｜占卜輪盤' : i === 2 ? '作業四 · HW4｜導演飛行器物件及 UI' : i === 3 ? '作業五 · HW5｜寶可夢風格場景建立' : i === 4 ? '作業六 · HW6｜關卡設計' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : i === 2 ? 'Top Selected｜飛行器物件、導演鏡頭及 UI 設計展示。' : i === 3 ? 'Top Selected｜寶可夢風格場景建立的 Unity 作品。' : i === 4 ? 'Top Selected｜關卡設計作品，附 YouTube 影片及去識別化學生資料。' : '', videos: threeVideos() })),
+    assignments: Array.from({ length: 7 }, (_, i) => ({ title: i === 0 ? '作業二 · HW2｜2D 遊戲' : i === 1 ? '作業三 · HW3｜占卜輪盤' : i === 2 ? '作業四 · HW4｜導演飛行器物件及 UI' : i === 3 ? '作業五 · HW5｜寶可夢風格場景建立' : i === 4 ? '作業六 · HW6｜關卡設計' : i === 5 ? '作業七 · HW7｜Top Selected' : `作業 ${i + 2} · HW${i + 2}`, description: i === 0 ? 'Top Selected｜六份 Unity 與 C# 2D 遊戲精選作品，點選影片即可播放。' : i === 1 ? 'Top Selected｜六份占卜輪盤精選作品，含一般 YouTube 影片與 Shorts。' : i === 2 ? 'Top Selected｜飛行器物件、導演鏡頭及 UI 設計展示。' : i === 3 ? 'Top Selected｜寶可夢風格場景建立的 Unity 作品。' : i === 4 ? 'Top Selected｜關卡設計作品，附 YouTube 影片及去識別化學生資料。' : i === 5 ? 'Top Selected｜六份作業七精選作品，附 YouTube 影片及去識別化學生資料。' : '', videos: threeVideos() })),
     finalProjects: tenProjects()
   },
   visualization: {
