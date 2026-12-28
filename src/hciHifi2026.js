@@ -27,6 +27,10 @@ const hifiLinks = {
   9: {
     slides: 'https://docs.google.com/presentation/d/1oY1IPz2sk-sfTB_qz0c7P6xoAWA-qSkG/edit?slide=id.p11#slide=id.p11',
     youtube: 'https://www.youtube.com/watch?v=7qIulu21ZqU'
+  },
+  10: {
+    slides: "https://docs.google.com/presentation/d/1vy-w6qHIBHPCRfHE7t2Iy0b1EURdm0fMApDj4y7n43g/edit?slide=id.p1#slide=id.p1",
+    youtube: "https://www.youtube.com/watch?v=9Qfmij_hHCI"
   }
 }
 
