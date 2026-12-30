@@ -75,8 +75,9 @@
         </div>
         <div v-else class="media-grid"><article v-for="(video,i) in a.videos" :key="i" class="media-card glass-card"><h3>影片 {{i+1}} / YouTube Video {{i+1}}</h3><div class="video-frame"><iframe v-if="youtubeId(video)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(video)" :title="`${a.title} 影片 ${i+1}`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>影片預留位置</strong><small>尚未設定 YouTube 影片</small></div></div></article></div>
       </section>
-      <section class="course-section" id="final-projects"><div class="course-section-title"><span class="color-marker">★</span><div><span class="eyebrow">FINAL PROJECT</span><h2>{{ slug === 'unity' ? '期末專案 · Final Project' : '期末專案 · 10 組影片展示' }}</h2></div></div>
+      <section class="course-section" id="final-projects"><div class="course-section-title"><span class="color-marker">★</span><div><span class="eyebrow">FINAL PROJECT</span><h2>{{ slug === 'unity' ? '期末專案 · Final Project' : slug === 'visualization' ? '期末專案 · Final Project' : '期末專案 · 10 組影片展示' }}</h2></div></div>
         <UnityFinal2026 v-if="slug === 'unity'" :existing="course.finalProjects" />
+        <VisFinal2026 v-else-if="slug === 'visualization'" :existing="course.finalProjects" />
         <div v-else class="media-grid"><article v-for="item in course.finalProjects" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="video-frame"><iframe v-if="youtubeId(item.youtube)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="`第 ${item.group} 組期末專案`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>YouTube 作品影片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div></article></div>
       </section>
     </template>
@@ -121,6 +122,7 @@
   </div>
 </template>
 <script setup>
+import VisFinal2026 from './VisFinal2026.vue'
 import { computed, ref } from 'vue'
 import UnityFinal2026 from './UnityFinal2026.vue'
 import '../course-showcase.css'
