@@ -17,3 +17,5 @@ html { scroll-behavior:smooth; }
 /* Hero is a CSS grid: the next/top buttons span the full hero width. */
 #home .home-section-bottom-nav {grid-column:1 / -1;width:100%;align-self:end;}
 #home .home-section-prev-nav{grid-column:1 / -1;width:100%;}
+
+.paper.publication-jump-highlight {outline:3px solid #42bca8;outline-offset:3px;background:rgba(54,181,158,.16);transition:background .5s ease;}
