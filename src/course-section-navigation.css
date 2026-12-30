@@ -1,0 +1,18 @@
+/* 2026 course section navigation: independent of existing course styles. */
+.course-page .course-section--nav { position: relative; isolation: isolate; border-radius: 18px; padding: clamp(18px, 3.5vw, 36px); margin: 30px 0; background: var(--course-panel-regular, #f8fafc); border: 1px solid rgba(66,85,112,.19); box-shadow: 0 4px 17px rgba(24,42,69,.06); scroll-margin-top: 26px; }
+.course-page .course-section--nav.course-section--tinted { background: var(--course-panel-tinted, #eaf3f8); border-left: 6px solid var(--course-accent, #3279c4); }
+.course-page .course-section--nav:not(.course-section--tinted) { border-left: 6px solid #d5e0ea; }
+.course-page .course-jump-panel { margin: 16px 0 12px; padding: 20px 22px; border-radius: 14px; border: 1px solid rgba(85,98,123,.22); background: linear-gradient(115deg,#f0f6fc,#f5f1fc); }
+.course-jump-panel .course-jump-caption { display: block; font-weight: 800; font-size: .85rem; letter-spacing: .07em; margin-bottom: 12px; color: #334155; }
+.course-jump-panel .course-jump-pills { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.course-jump-panel .course-jump-button { color: #183554; background: #fff; border: 1.5px solid var(--course-accent,#3279c4); border-radius: 10px; padding: 10px 15px; font-size: 1rem; line-height: 1.35; cursor: pointer; font-weight: 700; transition: background .15s, transform .15s; }
+.course-jump-panel .course-jump-button:hover, .course-jump-panel .course-jump-button:focus-visible { background: #e9f1fd; transform: translateY(-2px); outline-offset: 2px; }
+.course-page .section-edge-nav { display:flex; gap: 8px; align-items:center; }
+.course-page .section-edge-nav--top { justify-content:flex-start; margin:0 0 14px; min-height:42px; }
+.course-page .section-edge-nav--bottom { justify-content:space-between; margin: 25px 0 0; padding-top: 14px; border-top: 1px solid rgba(88,104,129,.22); }
+.course-page .section-edge-link { cursor:pointer; background:#fff; color:#173858; border:1.5px solid #c5d6e6; border-radius:10px; padding: 9px 12px; font-size: .95rem; font-weight:700; line-height:1.4; }
+.course-page .section-edge-link:hover, .course-page .section-edge-link:focus-visible { border-color:var(--course-accent,#3279c4); background:#e7f1fa; outline-offset:2px; }
+.course-page .section-edge-link--top { margin-left:auto; }
+.course-page .section-edge-placeholder { font-size: .84rem; color:#607087; }
+@media(max-width:650px) { .course-page .course-section--nav{padding:16px;margin:20px 0} .course-page .course-jump-panel{padding:15px} .course-page .section-edge-link {font-size:.84rem;padding:9px} .course-page .course-jump-button {font-size:.9rem;padding:9px 11px} }
+@media(prefers-reduced-motion:reduce){.course-page .course-jump-button{transition:none}}

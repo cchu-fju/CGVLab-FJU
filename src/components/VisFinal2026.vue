@@ -26,7 +26,7 @@ import { visFinal2026 } from '../visFinal2026'
 const props = defineProps({ existing: { type: Array, default: () => [] } })
 const accents = ['#3279c4','#18a184','#d5a443','#9264c8','#d95766']
 const resources = new Map(visFinal2026.map(item => [item.group, item]))
-const items = computed(() => Array.from({ length: 10 }, (_, idx) => {
+const items = computed(() => Array.from({ length: 6 }, (_, idx) => {
   const group = idx + 1
   const current = props.existing.find(item => Number(item.group) === group) || {}
   const updated = resources.get(group) || {}

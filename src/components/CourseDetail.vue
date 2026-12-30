@@ -21,8 +21,11 @@
       <div><span class="eyebrow">COURSE ARCHIVE · 年度作品</span><h2>選擇課程年份</h2><p>請點選年份，載入該年度的作業、互動作品與期末專案。</p></div>
       <button type="button" class="vis-year-button" :aria-pressed="selectedYear === 2026" @click="selectedYear = selectedYear === 2026 ? null : 2026">2026 年 <span>{{ selectedYear === 2026 ? '收合 −' : '展開 ＋' }}</span></button>
     </div>
+    <nav v-if="selectedYear === 2026 && navSections.length" class="course-jump-panel" aria-label="2026 年課程區塊導覽"><span class="course-jump-caption">2026 · 快速前往各作業與專案</span><div class="course-jump-pills"><button v-for="part in navSections" :key="part.id" type="button" class="course-jump-button" @click="jumpToCourseSection(part.id)">{{ part.label }}</button></div></nav>
+
     <template v-if="course.assignments && (!['visualization','unity'].includes(slug) || selectedYear === 2026)">
-      <section v-for="(a,ai) in course.assignments" :key="ai" class="course-section" :id="'assignment-'+(ai+1)">
+      <section v-for="(a,ai) in course.assignments" :key="ai" class="course-section" :id="'assignment-'+(ai+1)" :class="['course-section--nav', { 'course-section--tinted': ai % 2 === 1 }]" data-course-nav="assignment">
+        <CourseSectionNav :sections="navSections" :index="ai" location="top" />
         <div class="course-section-title"><span class="color-marker">{{ String(ai+1).padStart(2,'0') }}</span><div><span class="eyebrow">ASSIGNMENT</span><h2>{{a.title}}</h2><p v-if="a.description">{{a.description}}</p></div></div>
         <div v-if="slug === 'visualization' && ai === 0" class="vis-groups-grid vis-featured-grid">
           <article v-for="item in visHW1Featured" :key="item.id" class="vis-group-card glass-card" :style="{'--card-accent':item.color}">
@@ -74,14 +77,20 @@
           </article>
         </div>
         <div v-else class="media-grid"><article v-for="(video,i) in a.videos" :key="i" class="media-card glass-card"><h3>影片 {{i+1}} / YouTube Video {{i+1}}</h3><div class="video-frame"><iframe v-if="youtubeId(video)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(video)" :title="`${a.title} 影片 ${i+1}`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>影片預留位置</strong><small>尚未設定 YouTube 影片</small></div></div></article></div>
-      </section>
-      <section class="course-section" id="final-projects"><div class="course-section-title"><span class="color-marker">★</span><div><span class="eyebrow">FINAL PROJECT</span><h2>{{ slug === 'unity' ? '期末專案 · Final Project' : slug === 'visualization' ? '期末專案 · Final Project' : '期末專案 · 10 組影片展示' }}</h2></div></div>
+      
+        <CourseSectionNav :sections="navSections" :index="ai" location="bottom" />
+</section>
+      <section class="course-section" id="final-projects" :class="['course-section--nav', { 'course-section--tinted': (course.assignments || []).length % 2 === 1 }]" data-course-nav="final">
+        <CourseSectionNav :sections="navSections" :index="course.assignments.length" location="top" /><div class="course-section-title"><span class="color-marker">★</span><div><span class="eyebrow">FINAL PROJECT</span><h2>{{ slug === 'unity' ? '期末專案 · Final Project' : slug === 'visualization' ? '期末專案 · Final Project' : slug === 'visualization' ? '期末專案 · 六組作品展示' : '期末專案 · 10 組影片展示' }}</h2></div></div>
         <UnityFinal2026 v-if="slug === 'unity'" :existing="course.finalProjects" />
         <VisFinal2026 v-else-if="slug === 'visualization'" :existing="course.finalProjects" />
         <div v-else class="media-grid"><article v-for="item in course.finalProjects" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="video-frame"><iframe v-if="youtubeId(item.youtube)" :src="'https://www.youtube-nocookie.com/embed/'+youtubeId(item.youtube)" :title="`第 ${item.group} 組期末專案`" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div v-else class="media-placeholder"><span class="placeholder-icon">▶</span><strong>YouTube 作品影片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div></article></div>
-      </section>
+      
+        <CourseSectionNav :sections="navSections" :index="course.assignments.length" location="bottom" />
+</section>
     </template>
-    <template v-if="course.galleries && (slug !== 'hci' || selectedYear === 2026)"><section v-for="gallery in course.galleries" :key="gallery.id" class="course-section" :id="gallery.id"><div class="course-section-title"><span class="color-marker">✦</span><div><span class="eyebrow">STUDENT PROTOTYPES</span><h2>{{gallery.title}}</h2></div></div><!-- HCI_LOFI_2026_VERIFIED: show all ten group cards, not original placeholders -->
+    <template v-if="course.galleries && (slug !== 'hci' || selectedYear === 2026)"><section v-for="(gallery,gi) in course.galleries" :key="gallery.id" class="course-section" :id="gallery.id" :class="['course-section--nav', { 'course-section--tinted': gi % 2 === 1 }]" data-course-nav="gallery">
+        <CourseSectionNav :sections="navSections" :index="gi" location="top" /><div class="course-section-title"><span class="color-marker">✦</span><div><span class="eyebrow">STUDENT PROTOTYPES</span><h2>{{gallery.title}}</h2></div></div><!-- HCI_LOFI_2026_VERIFIED: show all ten group cards, not original placeholders -->
 <div v-if="slug === 'hci' && gallery.id === 'lowfi'" class="hci-lofi-grid">
   <article v-for="item in hciLowfi2026" :key="item.group" class="hci-lofi-card glass-card" :style="{'--hci-accent':item.color}">
     <div class="hci-lofi-preview"><img :src="assetPath(item.image)" :alt="'第'+item.group+'組 '+item.title+' 低擬真原型照片'" loading="lazy"></div>
@@ -116,12 +125,16 @@
   </article>
 </div>
 
-<div v-else class="media-grid"><article v-for="item in gallery.items" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="image-frame"><img v-if="item.image" :src="assetPath(item.image)" :alt="item.title||`第 ${item.group} 組作品`" loading="lazy"/><div v-else class="media-placeholder"><span class="placeholder-icon">▧</span><strong>Prototype 作品圖片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div><p v-if="item.description">{{item.description}}</p></article></div></section></template>
+<div v-else class="media-grid"><article v-for="item in gallery.items" :key="item.group" class="media-card glass-card"><h3>第 {{item.group}} 組 <span v-if="item.title">· {{item.title}}</span></h3><div class="image-frame"><img v-if="item.image" :src="assetPath(item.image)" :alt="item.title||`第 ${item.group} 組作品`" loading="lazy"/><div v-else class="media-placeholder"><span class="placeholder-icon">▧</span><strong>Prototype 作品圖片</strong><small>Group {{String(item.group).padStart(2,'0')}} · 待更新</small></div></div><p v-if="item.description">{{item.description}}</p></article></div>
+        <CourseSectionNav :sections="navSections" :index="gi" location="bottom" />
+</section></template>
     <div class="course-end"><a class="btn primary" href="#teaching">← 返回所有課程</a></div>
     </template>
   </div>
 </template>
 <script setup>
+import CourseSectionNav from './CourseSectionNav.vue'
+import '../course-section-navigation.css'
 import VisFinal2026 from './VisFinal2026.vue'
 import { computed, ref } from 'vue'
 import UnityFinal2026 from './UnityFinal2026.vue'
@@ -135,6 +148,12 @@ import { unityHW7Videos } from '../unityHW7Videos'
 const props=defineProps({slug:{type:String,required:true}})
 const course=computed(()=>courseContent[props.slug])
 const selectedYear=ref(null)
+// COURSE_NAVIGATION_2026_V3
+const navSections = computed(() => {
+  if (props.slug === 'hci') return (course.value?.galleries || []).map(g => ({ id: g.id, label: g.id === 'lowfi' ? '期中 Low-fi' : g.id === 'hifi' ? '期末 Hi-fi' : g.title }))
+  return [...(course.value?.assignments || []).map((a,i) => ({ id: 'assignment-' + (i+1), label: a.title.split(' · ')[0] })), { id: 'final-projects', label: '期末專案' }]
+})
+function jumpToCourseSection(id) { const section=document.getElementById(id); if(section) section.scrollIntoView({ behavior:'smooth', block:'start' }); }
 const siteBase=import.meta.env.BASE_URL
 const params=new URLSearchParams(window.location.search)
 const hw1Param=params.get('hw1')
