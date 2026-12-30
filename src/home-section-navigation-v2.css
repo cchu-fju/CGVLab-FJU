@@ -1,0 +1,19 @@
+/* Homepage section navigation v2 — separate previous (top), next (bottom), top (bottom right). */
+html { scroll-behavior:smooth; }
+#home, #research, #publications, #teaching, #members, #contact {scroll-margin-top:88px;}
+.home-section-prev-nav,.home-section-bottom-nav {position:relative;z-index:2;max-width:1170px;margin-left:auto;margin-right:auto;padding:14px 24px;}
+.home-section-prev-nav {display:flex;justify-content:flex-start;margin-top:0;margin-bottom:18px;}
+.home-section-bottom-nav {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-top:32px;border-top:1px solid rgba(128,150,180,.34);padding-top:22px;}
+.home-nav-button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 15px;border-radius:12px;border:1px solid rgba(128,160,200,.45);color:inherit;background:rgba(110,150,185,.13);text-decoration:none;font-size:.91rem;font-weight:650;transition:background .2s ease,transform .2s ease;}
+.home-nav-button:hover,.home-nav-button:focus-visible {background:rgba(120,160,210,.27);transform:translateY(-2px);outline-offset:3px;}
+.home-nav-prev {margin-right:auto;}.home-nav-next {margin-right:auto;}.home-nav-top {margin-left:auto;}
+.home-nav-finished {font-size:.86rem;opacity:.75;}
+.home-compute-link {max-width:1120px;margin:30px auto 8px;padding:0 24px;position:relative;z-index:2;}
+.home-compute-link a {display:flex;align-items:center;gap:16px;max-width:600px;border-radius:16px;padding:18px 22px;color:inherit;text-decoration:none;border:1px solid rgba(55,142,175,.56);background:linear-gradient(120deg,rgba(25,127,151,.18),rgba(67,94,158,.13));box-shadow:0 9px 28px rgba(0,0,0,.07);}
+.home-compute-link a:hover,.home-compute-link a:focus-visible {outline-offset:4px;background:linear-gradient(120deg,rgba(25,127,151,.3),rgba(67,94,158,.24));}
+.home-compute-link strong,.home-compute-link small {display:block;}.home-compute-link strong{font-size:1.1rem;}.home-compute-link small{font-size:.82rem;margin-top:3px;opacity:.8;}.home-compute-icon{display:inline-grid;place-items:center;background:rgba(10,110,140,.17);font-size:24px;border-radius:12px;min-width:48px;height:48px;}.home-compute-link a>span:last-child{margin-left:auto;font-size:1.2rem;}
+@media(max-width:650px) {.home-section-prev-nav,.home-section-bottom-nav{padding-left:15px;padding-right:15px}.home-nav-button{font-size:.81rem;padding:9px 10px}.home-compute-link{padding:0 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-nav-button{transition:none}}
+/* Hero is a CSS grid: the next/top buttons span the full hero width. */
+#home .home-section-bottom-nav {grid-column:1 / -1;width:100%;align-self:end;}
+#home .home-section-prev-nav{grid-column:1 / -1;width:100%;}
