@@ -1,0 +1,23 @@
+/* CGV Home Section Navigation · 2026, scoped to homepage via home- prefix */
+html { scroll-behavior: smooth; }
+#home, #research, #publications, #teaching, #members, #contact { scroll-margin-top: 88px; }
+.home-quick-nav { display:flex; gap:9px; flex-wrap:wrap; align-items:center; width:100%; margin:16px 0 22px; grid-column:1 / -1; position:relative; z-index:2; }
+.home-quick-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border-radius:12px; padding:8px 15px; text-decoration:none; color:var(--ink,#e2e8f0); background:rgba(120,149,186,.14); border:1px solid rgba(150,170,190,.4); font-weight:600; backdrop-filter:blur(6px); }
+.home-quick-nav a:hover,.home-quick-nav a:focus-visible { border-color:currentColor; background:rgba(115,152,205,.24); }
+.home-section-controls { position:relative; z-index:2; max-width:1170px; margin:35px auto 0; padding:18px 24px 12px; display:grid; grid-template-columns:1fr 1fr; grid-template-areas:'prev top' 'next top'; gap:12px; align-items:center; border-top:1px solid rgba(128,150,180,.3); }
+.home-nav-prev { grid-area:prev; justify-self:start; }
+.home-nav-next,.home-nav-finished { grid-area:next; justify-self:start; }
+.home-nav-top { grid-area:top; justify-self:end; align-self:end; }
+.home-nav-button { display:inline-flex; padding:11px 15px; max-width:100%; min-height:44px; align-items:center; border:1px solid rgba(128,160,200,.38); background:rgba(120,150,180,.13); border-radius:12px; color:inherit; font-weight:650; font-size:.9rem; text-decoration:none; text-align:center; transition:transform .18s ease, background .18s ease; }
+.home-nav-button:hover,.home-nav-button:focus-visible { transform:translateY(-2px); background:rgba(120,160,210,.25); outline-offset:3px; }
+.home-nav-finished { font-size:.85rem; opacity:.7; }
+.home-compute-link { max-width:1120px; margin:30px auto 8px; padding:0 24px; position:relative; z-index:2; }
+.home-compute-link a { display:flex; align-items:center; gap:16px; max-width:600px; border-radius:16px; padding:18px 22px; color:inherit; text-decoration:none; border:1px solid rgba(55,142,175,.56); background:linear-gradient(120deg,rgba(25,127,151,.18),rgba(67,94,158,.13)); box-shadow:0 9px 28px rgba(0,0,0,.07); }
+.home-compute-link a:hover,.home-compute-link a:focus-visible { outline-offset:4px; background:linear-gradient(120deg,rgba(25,127,151,.3),rgba(67,94,158,.24)); }
+.home-compute-link strong,.home-compute-link small { display:block; }
+.home-compute-link strong { font-size:1.1rem; }
+.home-compute-link small { font-size:.82rem; margin-top:3px; opacity:.8; }
+.home-compute-icon { display:inline-grid; place-items:center; background:rgba(10,110,140,.17); font-size:24px; border-radius:12px; min-width:48px; height:48px; }
+.home-compute-link a>span:last-child { margin-left:auto; font-size:1.2rem; }
+@media(max-width:650px) { .home-quick-nav { gap:6px; } .home-quick-nav a { padding:7px 10px; font-size:.85rem; } .home-section-controls { padding:16px 15px 10px; gap:10px; } .home-nav-button { font-size:.8rem; padding:9px 10px; } .home-compute-link { padding:0 15px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .home-nav-button { transition:none; } }
